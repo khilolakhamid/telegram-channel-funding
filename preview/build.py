@@ -216,8 +216,8 @@ def _hero_float():
                    f'{stars}</div>')
     return lens_filter + "".join(out)
 hero_float_html = _hero_float()
-# Gram Balance page (user's two screenshots, 3x), opened by tapping the goal card. Gem picture and the "Use Grams..."
-# text are left out (user); every amount is 0 for now; tab capsule kept at 329 x 40 pt, only the gaps between tabs shrink.
+# Gram Balance page (user's two screenshots, 3x), opened by tapping the goal card. Gem picture, the "Use Grams..."
+# text and the Proceeds Overview card are left out (user); every amount is 0 for now; tab capsule kept at 329 x 40 pt, only the gaps between tabs shrink.
 def gem_small(w, cls=""):   # the user's Gram icon: the Goal Amount field sticker (DiamondField), used for every Gram amount
     return f'<b class="gem gem3d {cls}" style="width:{w}px;height:{w}px"><i></i></b>'
 BAL_TABS = ["All Transactions", "Incoming", "Outgoing"]
@@ -226,11 +226,6 @@ bal_html = f'''
  <div class="bal" id="bal" role="dialog" aria-label="Gram Balance">
   <div class="bal-scroll" id="balScroll">
    <div class="bal-inner">
-   <div class="bal-sec">Proceeds overview</div>
-   <div class="bal-card bal-over">
-    <div class="po" style="top:8px">{gem_small(17)}<b>0</b><span>~$0</span></div><div class="po-l" style="top:30px">Balance Available to Withdraw</div>
-    <div class="po" style="top:68px">{gem_small(17)}<b>0</b><span>~$0</span></div><div class="po-l" style="top:90px">Total Raised All Time</div>
-   </div>
    <div class="bal-card bal-wd">
     <div class="wd-amt"><b class="wd-gem" id="wdGem"></b><span class="wd-n">0</span></div>
     <div class="wd-usd">~$0</div>
@@ -351,10 +346,6 @@ body.bare{{background:#EFEFF3}} body.bare .phone{{border-radius:0;box-shadow:non
 .bal-title{{margin:0;text-align:center;font-size:28px;line-height:34px;font-weight:700;letter-spacing:.35px;transition:opacity .2s}}
 .bal-sec{{margin:6px 0 0 32px;font-size:13px;line-height:16px;color:#6D6D71;text-transform:uppercase;letter-spacing:-.08px}}
 .bal-card{{position:relative;margin:7px 16px 0;background:#fff;border-radius:26px}}
-.bal-over{{height:118px}}
-.po{{position:absolute;left:16.7px;display:flex;align-items:center;height:22px;white-space:nowrap}}
-.po .gem{{margin-right:7px}} .po b{{font-size:18px;font-weight:600;letter-spacing:-.2px}} .po span{{font-size:13px;color:#8E8E92;margin-left:5px;margin-top:3px}}
-.po-l{{position:absolute;left:16.3px;font-size:13px;line-height:17px;color:#8E8E92;letter-spacing:-.1px}}
 .bal-wd{{margin-top:31px;height:172px}}
 .wd-amt{{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;align-items:center;gap:10px;height:46px}}
 .wd-gem{{display:block;width:60px;height:60px;margin:-7px -4px -7px -7px}}   /* user: the 3D gem sticker stays here only */

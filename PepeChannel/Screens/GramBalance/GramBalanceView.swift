@@ -7,13 +7,11 @@ import SwiftUI
 import Lottie
 
 /// Gram Balance page, opened by tapping the Funding Goal card. Copied from the two reference screenshots (3x):
-/// Proceeds Overview (what can be withdrawn now / everything raised; new money is held for a while),
-/// the Withdraw card, and the transaction history under three tabs. The gem picture and the "Use Grams..." text
-/// of the original are left out (design). Every amount is 0 for now, so the history shows its empty state;
+/// the Withdraw card and the transaction history under three tabs. The gem picture, the "Use Grams..." text
+/// and the Proceeds Overview card of the original are left out (design). Every amount is 0 for now, so the history shows its empty state;
 /// pass `transactions` (see TransactionRow.swift) once real data exists.
 struct GramBalanceView: View {
     var available: Double = 0
-    var lifetime: Double = 0
     var transactions: [GramTransaction] = []
 
     enum Tab: String, CaseIterable { case all = "All Transactions", incoming = "Incoming", outgoing = "Outgoing" }
@@ -23,23 +21,15 @@ struct GramBalanceView: View {
     @State private var isScrolled = false               // page scrolled -> the balance appears on the right of the bar
     @Namespace private var pillSpace
 
-    static let sectionGrey = Color(red: 109 / 255, green: 109 / 255, blue: 113 / 255)   // #6D6D71
 
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
-                Text("PROCEEDS OVERVIEW")
-                    .font(.system(size: 13))
-                    .foregroundStyle(Self.sectionGrey)
-                    .frame(maxWidth: .infinity, minHeight: 16, alignment: .leading)
-                    .padding(.horizontal, 32)
-                    .padding(.top, 6)                        // y 130 (content starts under the 124-pt bar)
+                withdrawCard
+                    .padding(.top, 31)                       // content starts under the 124-pt bar
                     .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).minY < 2 } action: { moved in
                         withAnimation(.easeOut(duration: 0.2)) { isScrolled = moved }   // balance appears on the right
                     }
-
-                overviewCard.padding(.top, 7)                // y 209 ... 327
-                withdrawCard.padding(.top, 31)
                 Color.clear.frame(height: 33)                // gap outside the header, so the tabs pin right under the bar
 
                 Section {
@@ -100,40 +90,6 @@ struct GramBalanceView: View {
                 .padding(.top, 15)                           // centre y 84, always shown (no big title)
         }
         .frame(height: 65)                                   // 59 + 65 = 124: where the tabs stick
-    }
-
-    // MARK: Proceeds Overview
-
-    private var overviewCard: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            proceedsRow(amount: available, label: "Balance Available to Withdraw").padding(.top, 8)
-            proceedsRow(amount: lifetime, label: "Total Raised All Time").padding(.top, 21)
-            Spacer(minLength: 0)
-        }
-        .padding(.leading, 16.5)
-        .frame(maxWidth: .infinity, minHeight: 118, maxHeight: 118, alignment: .topLeading)
-        .background(.white, in: RoundedRectangle(cornerRadius: TG.cardRadius, style: .continuous))
-        .padding(.horizontal, TG.sideInset)
-    }
-
-    private func proceedsRow(amount: Double, label: String) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 0) {
-                GemIcon(size: 17).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 2 }
-                    .padding(.trailing, 7)
-                Text(Grams.short(amount))
-                    .font(.system(size: 18, weight: .semibold))
-                Text(Grams.usd(amount))
-                    .font(.system(size: 13))
-                    .foregroundStyle(TG.secondary)
-                    .padding(.leading, 5)
-            }
-            .frame(height: 22)
-            Text(label)
-                .font(.system(size: 13))
-                .foregroundStyle(TG.secondary)
-                .frame(height: 17)
-        }
     }
 
     // MARK: Withdraw
