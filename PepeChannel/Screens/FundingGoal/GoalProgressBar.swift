@@ -44,7 +44,7 @@ struct GoalProgressBar: View {
                 TimelineView(.animation(paused: reduceMotion)) { context in
                     let _ = clock.step(to: context.date, boostTarget: isFilling ? 1 : 0)
                     ZStack {
-                        if !reduceMotion { SparkleDust(run: min(90, max(0, gemX - 12)), clock: clock) }
+                        if !reduceMotion && gemX - 12 >= 8 { SparkleDust(run: min(90, gemX - 12), clock: clock) }   // no dust at 0
                         LottieView(animation: .named("DiamondProgress"))   // 3D gem sticker
                             .looping()
                             .frame(width: 38, height: 38)

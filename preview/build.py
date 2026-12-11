@@ -619,7 +619,8 @@ let lastRaised=null,fillT=0,boostTarget=0;
   const ph=sp.map(e=>(1-parseFloat(e.style.animationDelay||0)/1.8)%1);let b=0,last=0;
   const tick=ts=>{{const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
    b+=(boostTarget-b)*Math.min(1,dt*14);                       // ~0.15 s ease in and out
-   const period=1.8-1.2*b,run=parseFloat(gw.style.getPropertyValue('--run'))||64,peak=.4;   // opacity stays the same while boosted (user)
+   const period=1.8-1.2*b,rv=parseFloat(gw.style.getPropertyValue('--run')),run=isNaN(rv)?64:rv,peak=run<8?0:.4;   // no dust while nothing is collected (gem at the very start)
+     // opacity stays the same while boosted (user)
    sp.forEach((e,i)=>{{ph[i]=(ph[i]+dt/period)%1;const p=ph[i];
     const a=p<.15?p/.15*peak:(p<.75?peak:peak*(1-(p-.75)/.25));
     e.style.opacity=a.toFixed(3);
