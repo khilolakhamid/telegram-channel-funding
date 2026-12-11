@@ -346,7 +346,7 @@ body.bare{{background:#EFEFF3}} body.bare .phone{{border-radius:0;box-shadow:non
 .bal-title{{margin:0;text-align:center;font-size:28px;line-height:34px;font-weight:700;letter-spacing:.35px;transition:opacity .2s}}
 .bal-sec{{margin:6px 0 0 32px;font-size:13px;line-height:16px;color:#6D6D71;text-transform:uppercase;letter-spacing:-.08px}}
 .bal-card{{position:relative;margin:7px 16px 0;background:#fff;border-radius:26px}}
-.bal-wd{{margin-top:31px;height:172px}}
+.bal-wd{{margin-top:8px;height:172px}}
 .wd-amt{{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;align-items:center;gap:10px;height:46px}}
 .wd-gem{{display:block;width:60px;height:60px;margin:-7px -4px -7px -7px}}   /* user: the 3D gem sticker stays here only */
 .wd-n{{font-size:52px;font-weight:600;line-height:46px;letter-spacing:-.5px}}

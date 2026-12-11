@@ -26,7 +26,7 @@ struct GramBalanceView: View {
         ScrollView {
             LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
                 withdrawCard
-                    .padding(.top, 31)                       // content starts under the 124-pt bar
+                    .padding(.top, 8)                        // content starts just under the 124-pt bar
                     .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).minY < 2 } action: { moved in
                         withAnimation(.easeOut(duration: 0.2)) { isScrolled = moved }   // balance appears on the right
                     }
