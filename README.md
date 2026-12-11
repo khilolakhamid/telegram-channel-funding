@@ -61,22 +61,6 @@ Choose the **PepeChannel** scheme and run it on an iPhone simulator, or set your
 
 Every screen also has a SwiftUI preview (`#Preview`), including the transaction rows with sample data.
 
-## Web preview
-
-`preview/index.html` is a single self-contained page that mirrors the SwiftUI screens with the same sizes,
-colours and timings. Open it in a browser. The buttons above the phone create or remove the goal, change the
-raised amount, open the menu, show sample transactions and switch the phone frame on and off. Hash flags:
-`#bare` (no frame), `#menu`, `#balance`, `#tx`.
-
-The page is generated, so change `preview/build.py`, not the HTML:
-
-```bash
-pip install pillow
-python3 preview/build.py       # writes preview/index.html
-```
-
-When something changes in the Swift code, change it in `build.py` too, so the two stay in sync.
-
 ## Project layout
 
 ```text
@@ -110,11 +94,10 @@ telegram-channel-funding/
 │   └── Resources/
 │       ├── Assets.xcassets                 icons (SVG) and photos
 │       └── Lottie/                         animated stickers (Lottie JSON)
-├── preview/                            web preview: build.py, generated index.html, cropped inputs
 ├── design/
 │   ├── source/                           original design files: icons, stickers (.tgs), photos
 │   └── redrawn/                          the Funding Goal menu icon, redrawn as a clean vector
-└── .github/workflows/ci.yml            builds the app and the web preview on every push
+└── .github/workflows/ci.yml            builds the app on every push
 ```
 
 Models hold plain data with no UI. Screens get their data as values and report taps through closures
