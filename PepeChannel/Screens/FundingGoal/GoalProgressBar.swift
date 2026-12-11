@@ -31,7 +31,7 @@ struct GoalProgressBar: View {
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width
-            let gemX = min(max(19, progress * w - 6), w - 19)
+            let gemX = min(max(11, progress * w - 6), w - 19)   // at 0 the gem sits a bit left so it hides the start of the track
             // the fill ends 4 pt past the gem centre, so its rounded end stays hidden under the diamond
             let fill: CGFloat = progress <= 0 ? 0 : (progress >= 1 ? w : gemX + 4)
             ZStack(alignment: .leading) {

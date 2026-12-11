@@ -635,7 +635,8 @@ const renderGoal=()=>{{
  document.getElementById('gOf').textContent='/ '+gnum(saved.amount)+' GRAM';
  const pct=Math.max(0,Math.min(1,saved.raised/saved.amount));
  const bw=gc.querySelector('.g-bar').clientWidth;
- const gx=Math.max(19,Math.min(bw-19,pct*bw-6));
+  // at 0 the gem sits a bit left so it hides the start of the track
+ const gx=Math.max(11,Math.min(bw-19,pct*bw-6));
  // the fill ends 4 px past the gem centre, so its rounded end stays hidden under the diamond (it tapers at the bottom)
  const fillW=pct?(pct>=1?bw:gx+4):0;
  document.getElementById('gFill').style.width=fillW+'px';
