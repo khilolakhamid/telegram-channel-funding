@@ -6,6 +6,5 @@ xcuserdata/
 .swiftpm/
 build/
 
-# macOS / Python
+# macOS
 .DS_Store
-__pycache__/
