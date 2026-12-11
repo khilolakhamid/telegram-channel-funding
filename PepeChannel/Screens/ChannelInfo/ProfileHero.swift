@@ -33,17 +33,21 @@ struct HeroBubbles: View {
     struct Placement { let index: Int; let x: CGFloat; let y: CGFloat; let z: Double; let d: CGFloat; let squash: CGFloat }
 
     static func placements(t: Double, cx: CGFloat) -> [Placement] {
-        bubbles.indices.map { i in
-            let b = bubbles[i]
-            let th = 2 * Double.pi * (t / orbit.period + b.phase) + .pi / 2
-            let z = sin(th)                                           // 1 in front (bottom), -1 at the back (top)
-            let x = cx + (orbit.a + b.da) * CGFloat(cos(th))
-            let y = ProfileHero.centre.y + orbit.dy + (orbit.b + b.db) * CGFloat(z)
-                + 3 * CGFloat(sin(2 * .pi * t / 4.3 + Double(i) * 2))
-            let k = b.size * CGFloat(0.62 + 0.38 * (z + 1) / 2)     // big in front, still well visible at the back
-            let w = CGFloat(0.035 * sin(2 * .pi * t / 2.9 + Double(i) * 1.9))   // soft-body squash
-            return Placement(index: i, x: x, y: y, z: z, d: diameter * k, squash: w)
-        }
+        bubbles.indices.map { i in placement(i, t: t, cx: cx) }
+    }
+
+    /// Typed step by step: one long mixed CGFloat / Double expression is too slow for the type checker.
+    private static func placement(_ i: Int, t: Double, cx: CGFloat) -> Placement {
+        let b = bubbles[i]
+        let n = Double(i)
+        let th: Double = 2 * Double.pi * (t / orbit.period + b.phase) + Double.pi / 2
+        let z: Double = sin(th)                                       // 1 in front (bottom), -1 at the back (top)
+        let x: CGFloat = cx + (orbit.a + b.da) * CGFloat(cos(th))
+        let bob: Double = 3 * sin(2 * Double.pi * t / 4.3 + n * 2)  // slow vertical drift
+        let y: CGFloat = ProfileHero.centre.y + orbit.dy + (orbit.b + b.db) * CGFloat(z) + CGFloat(bob)
+        let depth: Double = 0.62 + 0.38 * (z + 1) / 2                // big in front, still well visible at the back
+        let squash: Double = 0.035 * sin(2 * Double.pi * t / 2.9 + n * 1.9)   // soft-body squash
+        return Placement(index: i, x: x, y: y, z: z, d: diameter * b.size * CGFloat(depth), squash: CGFloat(squash))
     }
 
     var body: some View {
@@ -75,13 +79,16 @@ private struct BlobShape: Shape {
     func path(in rect: CGRect) -> Path {
         let R = min(rect.width, rect.height) / 2
         let nn = Double(n)
-        let a2 = 0.075 + 0.025 * sin(t / 2.3 + nn), a3 = 0.035 + 0.015 * sin(t / 1.7 + nn * 2)
-        let p2 = t * 2 * .pi / 7 + nn, p3 = -t * 2 * .pi / 5.3 + nn * 2
-        let k = R / CGFloat(1 + a2 + a3) - 0.7
+        let a2: Double = 0.075 + 0.025 * sin(t / 2.3 + nn)
+        let a3: Double = 0.035 + 0.015 * sin(t / 1.7 + nn * 2)
+        let p2: Double = t * 2 * Double.pi / 7 + nn
+        let p3: Double = -t * 2 * Double.pi / 5.3 + nn * 2
+        let k: CGFloat = R / CGFloat(1 + a2 + a3) - 0.7
         var path = Path()
         for j in 0...40 {
-            let a = Double(j) / 40 * 2 * .pi
-            let r = k * CGFloat(1 + a2 * cos(2 * (a - p2)) + a3 * cos(3 * (a - p3)))
+            let a: Double = Double(j) / 40 * 2 * Double.pi
+            let ripple: Double = 1 + a2 * cos(2 * (a - p2)) + a3 * cos(3 * (a - p3))
+            let r: CGFloat = k * CGFloat(ripple)
             let pt = CGPoint(x: rect.midX + r * CGFloat(cos(a)), y: rect.midY + r * CGFloat(sin(a)))
             if j == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
         }
@@ -125,12 +132,12 @@ private struct GiftBubble: View {
                 .playbackMode(.paused(at: .frame(Self.frame)))
                 .frame(width: d * 0.58, height: d * 0.58)
             ForEach(0..<7, id: \.self) { j in
-                let ang = Double(j) * 2 * .pi / 7 + Double(i)
-                let r = d * (0.27 + 0.08 * CGFloat((j * 3) % 4) / 3)
-                let sz = d * (0.07 + 0.035 * CGFloat(j % 3))
-                let delay = (Double(j) * 0.34 + Double(i) * 0.5).truncatingRemainder(dividingBy: 2.4)
-                let p = ((t + 2.4 - delay).truncatingRemainder(dividingBy: 2.4)) / 2.4
-                let k = (1 - cos(p * 2 * .pi)) / 2                       // 0 -> 1 -> 0
+                let ang: Double = Double(j) * 2 * Double.pi / 7 + Double(i)
+                let r: CGFloat = d * (0.27 + 0.08 * CGFloat((j * 3) % 4) / 3)
+                let sz: CGFloat = d * (0.07 + 0.035 * CGFloat(j % 3))
+                let delay: Double = (Double(j) * 0.34 + Double(i) * 0.5).truncatingRemainder(dividingBy: 2.4)
+                let p: Double = (t + 2.4 - delay).truncatingRemainder(dividingBy: 2.4) / 2.4
+                let k: Double = (1 - cos(p * 2 * Double.pi)) / 2               // 0 -> 1 -> 0
                 Image("Sparkle")
                     .renderingMode(.template)
                     .resizable()
